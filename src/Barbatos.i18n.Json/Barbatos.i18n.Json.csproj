@@ -2,7 +2,7 @@
   
   <PropertyGroup>
     <PackageId>Barbatos.i18n.Json</PackageId>
-    <TargetFrameworks>net10.0;net9.0;net8.0</TargetFrameworks>
+    <TargetFrameworks>net11.0;net10.0</TargetFrameworks>
     <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
     <CommonTags>$(CommonTags);json;serialization</CommonTags>
     <Description>JSON data provider for Barbatos.i18n. Enables loading localization strings from JSON files, with full support for real-time language switching and seamless integration with the Barbatos.i18n core engine.</Description>

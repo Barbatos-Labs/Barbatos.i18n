@@ -45,16 +45,19 @@ has not loaded yet, read the rule first.
 The solution is `Barbatos.i18n.slnx` (the newer XML solution format, not `.sln`).
 
 ```bash
-dotnet build src/Barbatos.i18n.Wpf/Barbatos.i18n.Wpf.csproj -f net10.0-windows
-dotnet test tests/Barbatos.i18n.UnitTests/Barbatos.i18n.UnitTests.csproj -f net10.0
-dotnet test tests/Barbatos.i18n.Wpf.UnitTests/Barbatos.i18n.Wpf.UnitTests.csproj -f net10.0-windows --filter "FullyQualifiedName~LiveBindingIntegrationTests"
+dotnet build src/Barbatos.i18n.Wpf/Barbatos.i18n.Wpf.csproj -f net11.0-windows
+dotnet test tests/Barbatos.i18n.UnitTests/Barbatos.i18n.UnitTests.csproj -f net11.0
+dotnet test tests/Barbatos.i18n.Wpf.UnitTests/Barbatos.i18n.Wpf.UnitTests.csproj -f net11.0-windows --filter "FullyQualifiedName~LiveBindingIntegrationTests"
 ```
 
+- **The packages target `net10.0` and `net11.0`** (WPF `-windows`, MAUI android/ios/maccatalyst/windows of both), so
+  building needs the **.NET 11 SDK**; the .NET 10 SDK fails with `NETSDK1045`. Support for net8.0/net9.0 ended with
+  2.0.0.
 - **Always pass `-f <tfm>` when iterating.** Everything multi-targets, and the MAUI library alone targets
   android/ios/maccatalyst/windows — an unqualified build is slow and can fail on non-Windows targets.
 - The MAUI workload is required (`dotnet workload restore`; check with `dotnet workload list`). The WPF and MAUI
   test projects need Windows. **From Linux, use the `barbatos-dev-verify` skill**: its script compiles WPF and
-  runs the MAUI tests against the plain `net10.0` MAUI assets, and checks public API with ApiCompat.
+  runs the MAUI tests against the plain `net11.0` MAUI assets, and checks public API with ApiCompat.
 - Two tests have a history: the RESX test `FromResource_ShouldAllowLookupUsingTestResourcePropertyDirectly` must
   pass (a failure is a regression), and `SetCulture_ShouldUseCustomCulture_WhenCustomBuilderIsProvided` fails on
   Linux only, because ICU formats the vi-VN date differently from Windows.
