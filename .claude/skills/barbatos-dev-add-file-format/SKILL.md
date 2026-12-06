@@ -24,7 +24,7 @@ order of work.
 ## 1. The package: `src/Barbatos.i18n.<Format>/`
 
 Copy `src/Barbatos.i18n.Ini/Barbatos.i18n.Ini.csproj`, then change `PackageId`, `Description` and the format tag
-in `CommonTags`. Keep `TargetFrameworks` as `net10.0;net9.0;net8.0` and the `ProjectReference` to the core. The
+in `CommonTags`. Keep `TargetFrameworks` as `net11.0;net10.0` and the `ProjectReference` to the core. The
 shared `Directory.Build.props` supplies versioning, packing, signing, nullable and XML docs.
 
 `Parsers/<Format>LocalizationParser.cs` - a static `Parse(string contents)` that:
@@ -60,7 +60,7 @@ copy-pasted into three packages and drifted.
 
 ## 2. Tests: `tests/Barbatos.i18n.<Format>.UnitTests/`
 
-Copy the Ini test project (`net8.0;net10.0`, xunit, AwesomeAssertions, `<Using Include="Xunit" />`), and embed
+Copy the Ini test project (`net10.0;net11.0`, xunit, AwesomeAssertions, `<Using Include="Xunit" />`), and embed
 the sample files with `EmbeddedResource` entries, named with a **dash** before the culture
 (`Translations-en-US.<ext>`) so MSBuild does not move them into a satellite assembly. Cover at least:
 

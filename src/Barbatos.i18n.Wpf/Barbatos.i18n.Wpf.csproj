@@ -2,11 +2,11 @@
 
   <PropertyGroup>
     <PackageId>Barbatos.i18n.Wpf</PackageId>
-    <TargetFrameworks>net10.0-windows;net9.0-windows;net8.0-windows</TargetFrameworks>
+    <TargetFrameworks>net11.0-windows;net10.0-windows</TargetFrameworks>
     <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
     <UseWPF>true</UseWPF>
     <CommonTags>$(CommonTags);wpf;windows;presentation;foundation</CommonTags>
-    <Description>WPF integration for Barbatos.i18n. Provides XAML markup extensions, resource dictionary binding, and live UI translation for Windows Presentation Foundation (WPF) applications targeting net8.0-windows, net9.0-windows, and net10.0-windows.</Description>
+    <Description>WPF integration for Barbatos.i18n. Provides XAML markup extensions, resource dictionary binding, and live UI translation for Windows Presentation Foundation (WPF) applications targeting net10.0-windows and net11.0-windows.</Description>
   </PropertyGroup>
 
   <ItemGroup>

@@ -5,9 +5,9 @@ paths:
 
 # Tests
 
-- **xunit + AwesomeAssertions.** Test projects target `net8.0;net10.0`, except `Barbatos.i18n.Wpf.UnitTests`
-  (`net8.0-windows;net10.0-windows`) and `Barbatos.i18n.Maui.UnitTests`
-  (`net9.0-windows10.0.19041.0;net10.0-windows10.0.19041.0`), which need Windows. Pass `-f <tfm>` when iterating.
+- **xunit + AwesomeAssertions.** Test projects target `net10.0;net11.0`, except `Barbatos.i18n.Wpf.UnitTests`
+  (`net10.0-windows;net11.0-windows`) and `Barbatos.i18n.Maui.UnitTests`
+  (`net10.0-windows10.0.19041.0;net11.0-windows10.0.19041.0`), which need Windows. Pass `-f <tfm>` when iterating.
 - **Process-wide state.** Anything touching `LocalizationProviderFactory`, `CultureInfo.Current*`,
   `LocalizationSource`, `WpfLocalization`/`MauiLocalization` or `LocalizationNotifier` mutates state shared by
   every test. Mark the class `[Collection("Sequential")]` and restore the original culture and provider in

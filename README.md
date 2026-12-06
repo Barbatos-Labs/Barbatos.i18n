@@ -77,6 +77,10 @@ dotnet add package Barbatos.i18n.Wpf
 dotnet add package Barbatos.i18n.Maui
 ```
 
+> **Supported frameworks:** .NET 10 and .NET 11 (`net10.0`, `net11.0`; WPF `net10.0-windows`, `net11.0-windows`;
+> MAUI android, ios, maccatalyst and windows for both). Version 2.0 dropped .NET 8 and .NET 9, which are out of
+> support; projects that still target them can keep using the 1.x packages.
+
 ---
 
 ## Essentials
